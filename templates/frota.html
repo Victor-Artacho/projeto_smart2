@@ -1,0 +1,11 @@
+<h1>Frota de Veículos</h1>
+<button onclick="atualizarFrota()">Atualizar Frota</button>
+<table id="veiculos-table">
+<tr><th>Placa</th><th>Status</th><th>KM</th><th>Combustível</th></tr>
+{% for v in veiculos %}
+<tr><td>{{ v.placa }}</td><td>{{ v.status }}</td><td>{{ v.km }}</td><td>{{ v.combustivel }}</td></tr>
+{% endfor %}
+</table>
+<canvas id="graficoVeiculos" width="400" height="200"></canvas>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/frota.js') }}"></script>

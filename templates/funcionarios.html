@@ -1,0 +1,7 @@
+<h1>Funcionários</h1>
+<table>
+<tr><th>Nome</th><th>Cargo</th><th>Status</th></tr>
+{% for f in funcionarios %}
+<tr><td>{{ f.nome }}</td><td>{{ f.cargo }}</td><td>{{ f.status }}</td></tr>
+{% endfor %}
+</table>

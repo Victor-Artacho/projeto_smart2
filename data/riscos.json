@@ -1,0 +1,10 @@
+[
+  {
+    "nome": "Atraso de entrega",
+    "probabilidade": "Alta"
+  },
+  {
+    "nome": "Falha de ve\u00edculo",
+    "probabilidade": "M\u00e9dia"
+  }
+]

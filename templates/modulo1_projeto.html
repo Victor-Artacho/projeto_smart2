@@ -1,0 +1,7 @@
+<h1>Dashboard de Gerenciamento de Projetos</h1>
+<h2>Product Backlog</h2>
+<ul>{% for item in backlog %}<li>{{ item.nome }} - {{ item.status }}</li>{% endfor %}</ul>
+<h2>Riscos</h2>
+<ul>{% for risco in riscos %}<li>{{ risco.nome }} - {{ risco.probabilidade }}</li>{% endfor %}</ul>
+<h2>KPIs</h2>
+<ul><li>Velocity: 75%</li><li>CPI: 1.05</li><li>SPI: 0.95</li></ul>

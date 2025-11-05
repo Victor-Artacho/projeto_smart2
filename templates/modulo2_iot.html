@@ -1,0 +1,11 @@
+<h1>Dashboard de Monitoramento IoT</h1>
+<canvas id='chartAvaliacao'></canvas>
+<canvas id='chartComb'></canvas>
+<script src='https://cdn.jsdelivr.net/npm/chart.js'></script>
+<script>
+let ctxAvaliacao=document.getElementById('chartAvaliacao').getContext('2d');
+let chartAvaliacao=new Chart(ctxAvaliacao,{type:'line',data:{labels:[],datasets:[{label:'Avaliação (5-10)',data:[],borderColor:'blue',fill:false}]},options:{scales:{y:{min:5,max:10}}}});
+let ctxComb=document.getElementById('chartComb').getContext('2d');
+let chartComb=new Chart(ctxComb,{type:'line',data:{labels:[],datasets:[{label:'Combustível (%)',data:[],borderColor:'green',fill:false}]},options:{scales:{y:{beginAtZero:true}}}});
+function atualizarGraficos(){fetch('/api/iot_data').then(res=>res.json()).then(data=>{let hora=new Date().toLocaleTimeString();chartAvaliacao.data.labels.push(hora);chartAvaliacao.data.datasets[0].data.push(data.avaliacao);chartComb.data.labels.push(hora);chartComb.data.datasets[0].data.push(data.combustivel);if(chartAvaliacao.data.labels.length>20){chartAvaliacao.data.labels.shift();chartAvaliacao.data.datasets[0].data.shift();chartComb.data.labels.shift();chartComb.data.datasets[0].data.shift();}chartAvaliacao.update();chartComb.update();});}setInterval(atualizarGraficos,5000);
+</script>

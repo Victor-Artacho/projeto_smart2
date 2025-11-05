@@ -1,0 +1,17 @@
+[
+  {
+    "rota": "Rota A",
+    "entregas": 5,
+    "entregas_no_prazo": 4
+  },
+  {
+    "rota": "Rota B",
+    "entregas": 3,
+    "entregas_no_prazo": 3
+  },
+  {
+    "rota": "Rota C",
+    "entregas": 6,
+    "entregas_no_prazo": 5
+  }
+]

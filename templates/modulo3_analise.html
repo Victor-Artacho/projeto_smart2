@@ -1,0 +1,11 @@
+<h1>Módulo de Análise e Insights</h1>
+<p>Comparação de entregas e eficiência da frota:</p>
+<canvas id="graficoRotas"></canvas>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+let rotas = {{ rotas|tojson }};
+let ctx=document.getElementById('graficoRotas').getContext('2d');
+let nomes=rotas.map(r=>r.rota);
+let entregas=rotas.map(r=>r.entregas_no_prazo);
+new Chart(ctx,{type:'bar',data:{labels:nomes,datasets:[{label:'Entregas no Prazo',data:entregas,backgroundColor:'blue'}]},options:{responsive:true}});
+</script>

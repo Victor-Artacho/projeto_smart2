@@ -1,0 +1,20 @@
+[
+  {
+    "placa": "ABC-1234",
+    "status": "Em rota",
+    "km": 12000,
+    "combustivel": "70%"
+  },
+  {
+    "placa": "DEF-5678",
+    "status": "Dispon\u00edvel",
+    "km": 8000,
+    "combustivel": "100%"
+  },
+  {
+    "placa": "GHI-9012",
+    "status": "Manuten\u00e7\u00e3o",
+    "km": 20000,
+    "combustivel": "50%"
+  }
+]

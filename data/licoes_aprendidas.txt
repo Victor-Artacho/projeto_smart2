@@ -1,0 +1,4 @@
+Lições aprendidas no projeto MaxLogTransportes:
+1. Otimizar rotas
+2. Monitoramento contínuo da frota
+3. Treinamento constante da equipe

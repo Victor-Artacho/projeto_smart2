@@ -1,0 +1,17 @@
+[
+  {
+    "nome": "Carlos Silva",
+    "cargo": "Motorista",
+    "status": "Ativo"
+  },
+  {
+    "nome": "Ana Souza",
+    "cargo": "Despachante",
+    "status": "Ativo"
+  },
+  {
+    "nome": "Pedro Lima",
+    "cargo": "Gerente de Frota",
+    "status": "Inativo"
+  }
+]

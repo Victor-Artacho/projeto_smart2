@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>MaxLogTransportes Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<nav class="navbar">
+    <h2>MaxLogTransportes</h2>
+    <ul>
+        <li onclick="showModule('modulo1')">Projetos</li>
+        <li onclick="showModule('modulo2')">IoT</li>
+        <li onclick="showModule('modulo3')">Análise</li>
+        <li onclick="showModule('modulo4')">Relatórios</li>
+    </ul>
+</nav>
+
+<div class="content">
+    <div id="modulo1" class="module active">
+        <h1>Dashboard de Gerenciamento de Projetos</h1>
+        <div class="cards">
+            <div class="card"><h3>Backlog</h3><ul>{% for item in backlog %}<li>{{ item.nome }} - {{ item.status }}</li>{% endfor %}</ul></div>
+            <div class="card"><h3>Riscos</h3><ul>{% for r in riscos %}<li>{{ r.nome }} - {{ r.probabilidade }}</li>{% endfor %}</ul></div>
+            <div class="card"><h3>KPIs</h3><ul><li>Velocity: 75%</li><li>CPI: 1.05</li><li>SPI: 0.95</li></ul></div>
+        </div>
+    </div>
+
+    <div id="modulo2" class="module">
+        <h1>Dashboard IoT</h1>
+        <canvas id="chartTemp"></canvas>
+        <canvas id="chartComb"></canvas>
+    </div>
+
+    <div id="modulo3" class="module">
+        <h1>Análise e Insights</h1>
+        <canvas id="graficoRotas"></canvas>
+    </div>
+
+    <div id="modulo4" class="module">
+        <h1>Relatórios Inteligentes</h1>
+        <button class="btn" onclick="gerarRelatorio()"><i class="fas fa-file-alt"></i> Gerar Relatório de Status</button>
+        <button class="btn" onclick="gerarLicoes()"><i class="fas fa-lightbulb"></i> Gerar Lições Aprendidas</button>
+    </div>
+</div>
+
+<script>
+function showModule(id){
+    document.querySelectorAll('.module').forEach(m=>m.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+// Gráficos IoT
+let ctxTemp = document.getElementById('chartTemp').getContext('2d');
+let chartTemp = new Chart(ctxTemp, {type:'line', data:{labels:[], datasets:[{label:'Temperatura (°C)', data:[], borderColor:'red', fill:false}]}, options:{scales:{y:{beginAtZero:true}}}});
+let ctxComb = document.getElementById('chartComb').getContext('2d');
+let chartComb = new Chart(ctxComb, {type:'line', data:{labels:[], datasets:[{label:'Combustível (%)', data:[], borderColor:'green', fill:false}]}, options:{scales:{y:{beginAtZero:true}}}});
+
+function atualizarIoT(){
+    fetch('/api/iot_data').then(r=>r.json()).then(data=>{
+        let hora = new Date().toLocaleTimeString();
+        chartTemp.data.labels.push(hora);
+        chartTemp.data.datasets[0].data.push(data.temperatura);
+        chartComb.data.labels.push(hora);
+        chartComb.data.datasets[0].data.push(data.combustivel);
+        if(chartTemp.data.labels.length>20){chartTemp.data.labels.shift(); chartTemp.data.datasets[0].data.shift(); chartComb.data.labels.shift(); chartComb.data.datasets[0].data.shift();}
+        chartTemp.update(); chartComb.update();
+    });
+}
+setInterval(atualizarIoT,5000);
+
+// Gráfico de Rotas
+let rotas = {{ rotas|tojson }};
+let ctxRotas = document.getElementById('graficoRotas').getContext('2d');
+new Chart(ctxRotas, {type:'bar', data:{labels:rotas.map(r=>r.rota), datasets:[{label:'Entregas no Prazo', data:rotas.map(r=>r.entregas_no_prazo), backgroundColor:'blue'}]}, options:{responsive:true}});
+
+// Relatórios Inteligentes com animação
+function gerarRelatorio(){
+    let btn = event.target;
+    btn.classList.add('success');
+    setTimeout(()=>btn.classList.remove('success'),800);
+    fetch('/gerar_relatorio_status').then(r=>r.json()).then(d=>{
+        alert('Relatório de Status gerado! Clique em OK para baixar.');
+        window.location.href='/download_relatorio_status';
+    });
+}
+
+function gerarLicoes(){
+    let btn = event.target;
+    btn.classList.add('success');
+    setTimeout(()=>btn.classList.remove('success'),800);
+    fetch('/gerar_licoes_aprendidas').then(r=>r.json()).then(d=>{
+        alert('Lições Aprendidas geradas! Clique em OK para baixar.');
+        window.location.href='/download_licoes_aprendidas';
+    });
+}
+</script>
+</body>
+</html>
